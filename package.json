@@ -2,8 +2,10 @@
   "name": "spy-game-frontend",
   "version": "1.0.0",
   "private": true,
+  "type": "module",
   "homepage": "https://rafael0oo.github.io/spy-game-frontend/",
   "scripts": {
+    "test": "node --test",
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",

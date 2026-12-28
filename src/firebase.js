@@ -1,13 +1,6 @@
 // src/firebase.js
 import { initializeApp } from "firebase/app";
-import {
-  getDatabase,
-  ref,
-  set,
-  onValue,
-  push,
-  update,  get , remove
-} from "firebase/database";
+import { getDatabase } from "firebase/database";
 
 const firebaseConfig = {
   apiKey: "AIzaSyALdQM11sXUg_01A4-OCwrwwn9TEOJeimg",
@@ -22,4 +15,3 @@ const firebaseConfig = {
 
 const app = initializeApp(firebaseConfig);
 export const db = getDatabase(app);
-export { ref, set, onValue, push, update , get, remove };

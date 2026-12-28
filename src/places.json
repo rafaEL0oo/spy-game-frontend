@@ -1,0 +1,502 @@
+{
+  "Lotnisko": [
+    "Jak wcześnie warto się tu pojawić?",
+    "Co zwykle trzymasz pod ręką?",
+    "Kiedy sprawdzasz tu godzinę?"
+  ],
+  "Dworzec kolejowy": [
+    "Co robisz, gdy masz tu pół godziny zapasu?",
+    "Jak znaleźć kogoś w tłumie?",
+    "Na co najpierw zerkasz po przyjściu?"
+  ],
+  "Autobus": [
+    "Co robisz, kiedy brakuje miejsca?",
+    "Gdzie najchętniej się ustawiasz?",
+    "Czy łatwo tu stracić równowagę?"
+  ],
+  "Tramwaj": [
+    "Kiedy najtrudniej się tu dostać?",
+    "Co może przerwać rozmowę?",
+    "Jak reagujesz, gdy ktoś stoi zbyt blisko?"
+  ],
+  "Metro": [
+    "Czy łatwo tu określić porę dnia?",
+    "Jak często patrzysz tu na telefon?",
+    "Co różni to miejsce rano i wieczorem?"
+  ],
+  "Taksówka": [
+    "Kto zwykle zaczyna rozmowę?",
+    "Czy często zmieniasz tu zdanie?",
+    "Po czym poznajesz, że to już koniec?"
+  ],
+  "Samolot": [
+    "Jakie miejsce wybierasz najchętniej?",
+    "Co pomaga ci tu zasnąć?",
+    "Czy w każdej chwili możesz wstać?"
+  ],
+  "Prom": [
+    "Jak pogoda wpływa na twój nastrój w tym miejscu?",
+    "Gdzie można tu odpocząć?",
+    "Co robisz, żeby się nie nudzić?"
+  ],
+  "Stacja benzynowa": [
+    "Czy wizyta nocą jest tu czymś zwykłym?",
+    "Co kupujesz tu pod wpływem impulsu?",
+    "Ile czasu zwykle tu spędzasz?"
+  ],
+  "Parking podziemny": [
+    "Co warto zapamiętać na początku?",
+    "Czy łatwo się tu z kimś umówić?",
+    "Co słychać, gdy jest tu pusto?"
+  ],
+  "Myjnia samochodowa": [
+    "Czy lepiej robić tu coś samemu?",
+    "Jaką pogodę wybierasz na wizytę?",
+    "Co świadczy o dobrze wykonanej pracy?"
+  ],
+  "Warsztat samochodowy": [
+    "O co pytasz przed wyjściem?",
+    "Czy rozumiesz wszystkie używane tu słowa?",
+    "Kiedy prosisz tu o drugą opinię?"
+  ],
+  "Port": [
+    "Jak zmienia się tu zapach powietrza?",
+    "Co najbardziej przyciąga wzrok z daleka?",
+    "Kto zaczyna tu dzień najwcześniej?"
+  ],
+  "Kino": [
+    "Ile czasu spędzasz tu po ciemku?",
+    "Co najbardziej przeszkadza ci u innych osób?",
+    "Czy zostajesz do samego końca?"
+  ],
+  "Teatr": [
+    "Kiedy wypada wstać?",
+    "Jak wybierasz strój na tę okazję?",
+    "Co robisz, gdy się spóźnisz?"
+  ],
+  "Opera": [
+    "Czy trzeba tu znać języki obce?",
+    "Jak zachowują się ludzie w przerwie?",
+    "Co może być trudne dla nowicjusza?"
+  ],
+  "Muzeum": [
+    "Jak długo potrafisz stać tu w jednym miejscu?",
+    "Czego nie wypada robić rękami?",
+    "Czy wolisz własne tempo czy grupę?"
+  ],
+  "Galeria sztuki": [
+    "Kiedy pytasz tu kogoś o zdanie?",
+    "Po czym poznajesz, że coś ci się podoba?",
+    "Z jakiej odległości najlepiej tu patrzeć?"
+  ],
+  "Biblioteka": [
+    "Jak rozwiązujesz tu problem z telefonem?",
+    "Co musisz zapamiętać przed wyjściem?",
+    "Gdzie najchętniej spędzasz tu czas?"
+  ],
+  "Księgarnia": [
+    "Czy zdarza ci się tu stracić poczucie czasu?",
+    "Na co zwracasz uwagę przed wyborem?",
+    "Dla kogo najczęściej tu przychodzisz?"
+  ],
+  "Klub nocny": [
+    "Jak dajesz tu komuś znać, że chcesz wyjść?",
+    "Kiedy jest tu najwięcej osób?",
+    "Czy łatwo tu kogoś rozpoznać?"
+  ],
+  "Sala koncertowa": [
+    "Co wywołuje tu największe emocje?",
+    "Jak ważna jest odległość od innych osób?",
+    "Kiedy można tu wyjąć telefon?"
+  ],
+  "Cyrk": [
+    "Co może tu wywołać niepokój?",
+    "Kto bawi się tu najlepiej?",
+    "Jak często patrzysz w górę?"
+  ],
+  "Wesołe miasteczko": [
+    "Co może tu sprawić, że zrezygnujesz w ostatniej chwili?",
+    "Czy warto tu przyjść po obiedzie?",
+    "Na co czekasz najdłużej?"
+  ],
+  "Escape room": [
+    "Kto w grupie najlepiej sobie tu radzi?",
+    "Kiedy warto poprosić o pomoc?",
+    "Jak reagujesz tu na upływ czasu?"
+  ],
+  "Salon gier": [
+    "Jak decydujesz, od czego zacząć?",
+    "Czy łatwo tu pilnować wydatków?",
+    "Po czym poznajesz, że idzie ci coraz lepiej?"
+  ],
+  "Kręgielnia": [
+    "Co trzeba tu czasem zmienić przed rozpoczęciem?",
+    "Kiedy wszyscy patrzą na jedną osobę?",
+    "Czy znaczenie ma tutaj siła?"
+  ],
+  "Kasyno": [
+    "Po czym poznajesz, że czas już wyjść?",
+    "Czy emocje warto tu pokazywać?",
+    "Co jest ważniejsze, doświadczenie czy szczęście?"
+  ],
+  "Stadion": [
+    "Kiedy obcy ludzie reagują tu tak samo?",
+    "Co oznaczają tu kolory?",
+    "Który moment jest najgłośniejszy?"
+  ],
+  "Siłownia": [
+    "Jak długo trzeba tu czekać na swoją kolej?",
+    "Co zabierasz tu do picia?",
+    "Kiedy potrzebujesz tu drugiej osoby?"
+  ],
+  "Basen": [
+    "Co robisz z rzeczami osobistymi?",
+    "Jaka temperatura jest tu najlepsza?",
+    "Czego nie warto tu robić w pośpiechu?"
+  ],
+  "Lodowisko": [
+    "Co jest tu najtrudniejsze za pierwszym razem?",
+    "Jak reagujesz, kiedy ktoś się do ciebie zbliża?",
+    "Co zakładasz na dłonie?"
+  ],
+  "Kort tenisowy": [
+    "Czy wiatr może tu coś zmienić?",
+    "Jak często zmieniasz tu stronę?",
+    "Co robisz, kiedy zdania są podzielone?"
+  ],
+  "Boisko szkolne": [
+    "O której zwykle robi się tu gwarno?",
+    "Kto ustala tu zasady?",
+    "Co robisz, gdy w grupie jest o jedną osobę za dużo?"
+  ],
+  "Stok narciarski": [
+    "Co sprawdzasz przed wyjściem z domu?",
+    "Która część dnia najbardziej ci tu odpowiada?",
+    "Kiedy czujesz tu największą ulgę?"
+  ],
+  "Ścianka wspinaczkowa": [
+    "Jak wybierasz tu poziom trudności?",
+    "Kiedy masz ochotę spojrzeć w dół?",
+    "Komu musisz tu zaufać?"
+  ],
+  "Park linowy": [
+    "Z czego najtrudniej się tu wycofać?",
+    "Czy wzrost ma tu znaczenie?",
+    "Co robisz, gdy ktoś przed tobą się zatrzyma?"
+  ],
+  "Aquapark": [
+    "Co robisz, kiedy jest tu bardzo tłoczno?",
+    "Czy przychodzisz tu odpocząć?",
+    "Gdzie chowasz tu cenne rzeczy?"
+  ],
+  "Plaża": [
+    "Jak zaznaczasz tu swoje miejsce?",
+    "Co zabierasz stąd przez przypadek?",
+    "Kiedy zmieniasz tu pozycję?"
+  ],
+  "Las": [
+    "Po czym poznajesz, że zmienia się pora roku?",
+    "Co pomaga ci tu wrócić do punktu wyjścia?",
+    "Jakie odgłosy mogą cię zaskoczyć?"
+  ],
+  "Jaskinia": [
+    "Jak rozmawia się tu w grupie?",
+    "Co warto mieć przy sobie niezależnie od pogody?",
+    "Czy latem trzeba tu zmienić ubiór?"
+  ],
+  "Górskie schronisko": [
+    "Co sprawia tu największą przyjemność po dotarciu?",
+    "Z kim najłatwiej nawiązać tu rozmowę?",
+    "Dlaczego warto dotrzeć przed zmrokiem?"
+  ],
+  "Pole namiotowe": [
+    "Co może zakłócić ci tu sen?",
+    "Jak wybierasz tu odpowiednie miejsce?",
+    "Co robisz rano jako pierwsze?"
+  ],
+  "Ogród zoologiczny": [
+    "O jakiej porze jest tu najciekawiej?",
+    "Jak długo czekasz, aż coś się wydarzy?",
+    "Która zasada jest tu najczęściej łamana?"
+  ],
+  "Ogród botaniczny": [
+    "W którym miesiącu najchętniej tu wracasz?",
+    "Co może cię tu uczulić?",
+    "Kiedy zaglądasz tu na tabliczki?"
+  ],
+  "Park miejski": [
+    "Co zwykle robisz tu w niedzielę?",
+    "Gdzie najłatwiej się tu z kimś spotkać?",
+    "Czy zawsze trzymasz się wyznaczonych tras?"
+  ],
+  "Plac zabaw": [
+    "Kto zwykle stoi tu z boku?",
+    "Kiedy najtrudniej stąd wyjść?",
+    "Co wywołuje tu spory o kolejność?"
+  ],
+  "Pustynia": [
+    "Jak zaplanować tu przerwę w środku dnia?",
+    "Co skończyłoby ci się najpierw?",
+    "Czy wieczorem zmieniasz tu strój?"
+  ],
+  "Bezludna wyspa": [
+    "Co najbardziej poprawiłoby ci tutaj humor?",
+    "Jak wyglądałby twój pierwszy wieczór?",
+    "Co próbujesz zauważyć w oddali?"
+  ],
+  "Latarnia morska": [
+    "Co można tu zobaczyć z daleka?",
+    "Która pora dnia jest tu najważniejsza?",
+    "Co może zmęczyć cię w drodze na miejsce?"
+  ],
+  "Restauracja": [
+    "Kiedy prosisz tu o chwilę do namysłu?",
+    "Kto zazwyczaj płaci na końcu?",
+    "Jak sygnalizujesz, że czegoś potrzebujesz?"
+  ],
+  "Kawiarnia": [
+    "Czy przychodzisz tu z komputerem?",
+    "Która pora dnia najlepiej tu pachnie?",
+    "Co decyduje o tym, gdzie usiądziesz?"
+  ],
+  "Pizzeria": [
+    "Jak uzgadniacie tu wspólny wybór?",
+    "Co zostawiasz na koniec?",
+    "Czy wypada tu używać rąk?"
+  ],
+  "Lodziarnia": [
+    "Od czego zależy tu wielkość zamówienia?",
+    "Czy zdążysz to zabrać do domu?",
+    "Jak pogoda wpływa tu na kolejkę?"
+  ],
+  "Piekarnia": [
+    "Po czym poznajesz z daleka, że to tutaj?",
+    "Dlaczego warto przyjść tu wcześnie?",
+    "Co bywa tu jeszcze ciepłe?"
+  ],
+  "Bar mleczny": [
+    "Co robisz tu po skończeniu?",
+    "Czy codziennie znajdziesz tu to samo?",
+    "Kiedy jest tu największa kolejka?"
+  ],
+  "Food truck": [
+    "Gdzie spędzasz czas w oczekiwaniu?",
+    "Jak zmienia się twoja decyzja, gdy pada?",
+    "Po czym poznajesz, że już twoja kolej?"
+  ],
+  "Supermarket": [
+    "Gdzie zwykle wydajesz więcej niż planujesz?",
+    "Co pomaga ci o niczym nie zapomnieć?",
+    "Co robisz, kiedy się spieszysz?"
+  ],
+  "Targowisko": [
+    "Czy cena jest tu ostateczna?",
+    "Jak sprawdzasz tu jakość?",
+    "Czy lepiej tu przyjść rano czy pod koniec dnia?"
+  ],
+  "Galeria handlowa": [
+    "Co robisz, kiedy rozdzielisz się z grupą?",
+    "Czy przychodzisz tu dla jednej rzeczy?",
+    "Jak często zmieniasz tu piętro?"
+  ],
+  "Sklep meblowy": [
+    "Co warto zmierzyć przed wizytą?",
+    "Czy powrót do domu bywa tu problemem?",
+    "Co wypada tu wypróbować?"
+  ],
+  "Sklep odzieżowy": [
+    "Czy ufasz tu własnej ocenie?",
+    "Co robisz, gdy coś nie pasuje?",
+    "Ile razy zwykle się tu przeglądasz?"
+  ],
+  "Kwiaciarnia": [
+    "Czy mówisz tu, dla kogo to będzie?",
+    "Jak daleko można stąd coś zanieść?",
+    "Kiedy kolor ma szczególne znaczenie?"
+  ],
+  "Apteka": [
+    "Czy czujesz się tu swobodnie w kolejce?",
+    "Co robisz, jeśli brakuje tego, czego szukasz?",
+    "Kiedy prosisz o coś tańszego?"
+  ],
+  "Hotel": [
+    "O co pytasz zaraz po przyjeździe?",
+    "Co sprawdzasz przed wyjściem ostatniego dnia?",
+    "Jakie znaczenie ma tu widok?"
+  ],
+  "Hostel": [
+    "Co może ci przeszkadzać po zmroku?",
+    "Czym najchętniej się tu dzielisz?",
+    "Gdzie chowasz swoje rzeczy?"
+  ],
+  "Sauna": [
+    "Ile czasu jesteś w stanie tu wytrzymać?",
+    "Jak często robisz sobie przerwy?",
+    "Co robisz zaraz po wyjściu?"
+  ],
+  "Salon fryzjerski": [
+    "Czy pokazujesz tu czasem zdjęcie?",
+    "Kiedy jest za późno na zmianę zdania?",
+    "Jak podtrzymujesz tu rozmowę?"
+  ],
+  "Studio tatuażu": [
+    "Jak długo zastanawiasz się przed wizytą?",
+    "Kiedy warto tu zrobić przerwę?",
+    "Jak ważna jest dla ciebie precyzja?"
+  ],
+  "Szpital": [
+    "Kto może cię tu odwiedzić?",
+    "Co pomaga ci tu zasnąć?",
+    "Jakie dźwięki słychać nocą?"
+  ],
+  "Gabinet dentystyczny": [
+    "Jak dajesz tu znać, że potrzebujesz przerwy?",
+    "Na co patrzysz przez większość czasu?",
+    "Co robisz przed samą wizytą?"
+  ],
+  "Przychodnia": [
+    "Skąd wiesz, kiedy wejść?",
+    "Jak planujesz tu czas oczekiwania?",
+    "Co trzeba tu czasem pokazać?"
+  ],
+  "Weterynarz": [
+    "Kto stresuje się tu bardziej niż ty?",
+    "Jak przygotowujesz się do wizyty?",
+    "Czy łatwo tu zachować ciszę?"
+  ],
+  "Szkoła": [
+    "Jak poznajesz, że pora kończyć?",
+    "Gdzie najchętniej siadasz?",
+    "Jak wygląda tu wrzesień?"
+  ],
+  "Przedszkole": [
+    "Kiedy najczęściej ktoś tu płacze?",
+    "Jak rozpoznajesz swoje rzeczy?",
+    "Co dzieje się po obiedzie?"
+  ],
+  "Sala wykładowa": [
+    "Czy ktoś zauważy tu twoje spóźnienie?",
+    "Co warto mieć przy sobie do końca spotkania?",
+    "Gdzie siadasz, gdy nie znasz nikogo?"
+  ],
+  "Akademik": [
+    "Z kim trzeba tu uzgadniać zasady?",
+    "Kiedy najtrudniej się tu skupić?",
+    "Co można pożyczyć w środku nocy?"
+  ],
+  "Biuro": [
+    "O której zaczynają się tu rozmowy?",
+    "Jak wygląda typowa przerwa?",
+    "Po czym widać, że zbliża się piątek?"
+  ],
+  "Bank": [
+    "Co musisz tu czasem podpisać?",
+    "Czy wolisz załatwić to z domu?",
+    "Jak tu dbasz o prywatność?"
+  ],
+  "Poczta": [
+    "Co najlepiej przygotować wcześniej?",
+    "Czy zawsze wiesz, do której kolejki stanąć?",
+    "Co trzeba tu czasem zważyć?"
+  ],
+  "Sąd": [
+    "Kto może tu przerwać wypowiedź?",
+    "Kiedy należy tu wstać?",
+    "Jakie ubranie byłoby tu niestosowne?"
+  ],
+  "Komisariat": [
+    "Co może być tu trudne do zapamiętania?",
+    "Kto zadaje tu najwięcej pytań?",
+    "Czy zdarza się przyjść tu dobrowolnie?"
+  ],
+  "Remiza strażacka": [
+    "Co może przerwać tu posiłek?",
+    "Jak szybko trzeba być tu gotowym?",
+    "Co jest zawsze na swoim miejscu?"
+  ],
+  "Plac budowy": [
+    "Co zakładasz przed wejściem?",
+    "Jak porozumiewasz się tu na odległość?",
+    "Co może tu opóźnić pracę?"
+  ],
+  "Fabryka": [
+    "Czy każda osoba robi tu coś innego?",
+    "Jak można tu rozpoznać koniec zmiany?",
+    "Co dzieje się, gdy ktoś popełni błąd?"
+  ],
+  "Magazyn": [
+    "Co ułatwia tu znalezienie konkretnej rzeczy?",
+    "Jak wysoko można tu sięgnąć?",
+    "Kiedy potrzebujesz tu pomocy?"
+  ],
+  "Studio telewizyjne": [
+    "Co dzieje się tu na chwilę przed startem?",
+    "Gdzie kierujesz wzrok?",
+    "Kto pokazuje, ile czasu zostało?"
+  ],
+  "Studio nagrań": [
+    "Co trzeba tu czasem powtarzać?",
+    "Co robisz tu z telefonem?",
+    "Skąd wiesz, że można zacząć?"
+  ],
+  "Plan filmowy": [
+    "Kto decyduje, kiedy można iść do domu?",
+    "Jak długo czekasz tu na swoją kolej?",
+    "Dlaczego coś może się tu powtarzać?"
+  ],
+  "Sala weselna": [
+    "Jak dowiadujesz się, obok kogo usiądziesz?",
+    "Kto pierwszy zaczyna tu zabawę?",
+    "Kiedy zdejmujesz tu buty?"
+  ],
+  "Kościół": [
+    "Co robisz przy samym wejściu?",
+    "Kiedy wszyscy zmieniają tu pozycję?",
+    "Jak często słyszysz tu własny głos?"
+  ],
+  "Cmentarz": [
+    "Co zazwyczaj tu przynosisz?",
+    "W którym miesiącu jest tu tłoczno?",
+    "Jak zmienia się to miejsce po zmroku?"
+  ],
+  "Zamek": [
+    "Które miejsce najtrudniej tu ogrzać?",
+    "Czy każdy mógł tu kiedyś wejść?",
+    "Co widać z najwyższego punktu?"
+  ],
+  "Więzienie": [
+    "Kto decyduje, kiedy możesz wyjść?",
+    "Jak wygląda tu kontakt ze znajomymi?",
+    "Co robisz, żeby czas płynął szybciej?"
+  ],
+  "Łódź podwodna": [
+    "Czy łatwo tu o chwilę prywatności?",
+    "Jak orientujesz się, gdzie jesteś?",
+    "Czego najbardziej brakowałoby ci po tygodniu?"
+  ],
+  "Stacja kosmiczna": [
+    "Co się dzieje, gdy coś wypuścisz z ręki?",
+    "Jak wygląda tu zasypianie?",
+    "Która codzienna czynność może tu zaskoczyć?"
+  ],
+  "Bunkier": [
+    "Co warto tu zgromadzić wcześniej?",
+    "Jak można tu sprawdzić, co dzieje się na zewnątrz?",
+    "Czego najbardziej brakuje po dłuższym pobycie?"
+  ],
+  "Laboratorium": [
+    "Co zakładasz tu dla bezpieczeństwa?",
+    "Jak ważne są tu dokładne liczby?",
+    "Co robisz, gdy coś się rozleje?"
+  ],
+  "Kopalnia": [
+    "Po czym poznajesz, że minęło już kilka godzin?",
+    "Co tu widać po wyłączeniu światła?",
+    "Co trzeba zrobić przed powrotem do domu?"
+  ],
+  "Winda": [
+    "Gdzie patrzysz, gdy jesteś tu z kimś obcym?",
+    "Jak długo trwa tu typowa rozmowa?",
+    "Kiedy wybierasz inną drogę?"
+  ]
+}

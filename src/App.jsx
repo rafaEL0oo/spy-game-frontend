@@ -1,266 +1,211 @@
-import Logo from "/image/SPYGAMELOGO.png";
-import { useState, useEffect } from "react";
-import { db, ref, set, update, onValue, get, remove } from "./firebase";
-import { nanoid } from "nanoid";
+import { useCallback, useEffect, useRef, useState } from 'react'
+import Logo from '/image/SPYGAMELOGO.png'
+import places from './places.json'
+import { draw, keyFor, maxSpies, standard } from './game'
+import { createRoom, finish, joinRoom, removePlayer, start, watch } from './rooms'
+
+const locations = Object.keys(places).sort((a, b) => a.localeCompare(b, 'pl'))
+const storage = 'spy-room-v2'
+const read = () => JSON.parse(sessionStorage.getItem(storage) || 'null')
+const errorText = error => error.code || error instanceof TypeError
+  ? 'Nie udało się połączyć z pokojem. Sprawdź połączenie i spróbuj ponownie.'
+  : error.message
+
+function Entry({ enter, run, busy }) {
+  const [name, setName] = useState('')
+  const [code, setCode] = useState('')
+  return <>
+    <div className="badge">Gra dedukcyjna · online</div>
+    <div className="radar"><img src={Logo} alt="" /></div>
+    <h1>Szpieg<span>.</span></h1>
+    <p className="intro">Jedno miejsce. Ukryte role. Kto blefuje?</p>
+    <div className="panel stack">
+      <form className="stack" onSubmit={e => {
+        e.preventDefault()
+        run(async () => enter(await joinRoom(code, name)))
+      }}>
+        <label>Twoje imię<input required maxLength={24} value={name} placeholder="np. Ola"
+          autoComplete="off" onChange={e => setName(e.target.value)} /></label>
+        <label>Kod pokoju<input required maxLength={6} value={code} placeholder="6 znaków"
+          autoComplete="off" autoCapitalize="characters" onChange={e => setCode(e.target.value.trim().toUpperCase())} /></label>
+        <button className="primary" disabled={busy}>Dołącz do gry <span aria-hidden="true">→</span></button>
+      </form>
+      <div className="divider">lub</div>
+      <button disabled={busy} onClick={() => run(async () => enter(await createRoom()))}>Utwórz pokój jako mistrz gry</button>
+      <p className="hint">Mistrz prowadzi grę dla co najmniej 2 graczy.</p>
+    </div>
+  </>
+}
+
+function Setup({ lobby, session, busy, run }) {
+  const [place, setPlace] = useState(() => sessionStorage.getItem('spy-draft-' + session.id) || '')
+  useEffect(() => {
+    sessionStorage.setItem('spy-draft-' + session.id, place)
+  }, [session.id, place])
+  const [count, setCount] = useState(1)
+  const size = Object.keys(lobby.players || {}).length
+  const limit = maxSpies(size)
+  const spies = Math.min(count, limit)
+  const location = locations.find(value => keyFor(value) === keyFor(place)) || place.trim()
+  const historyKey = storage + '-draws'
+  function randomize() {
+    const used = JSON.parse(sessionStorage.getItem(historyKey) || '[]')
+    const result = draw(locations, used, location)
+    sessionStorage.setItem(historyKey, JSON.stringify(result.used))
+    setPlace(result.place)
+  }
+  return <section className="panel stack">
+    <h2>Ustawienia rundy</h2>
+    <label>Lokalizacja<input value={place} maxLength={60} list="places" autoComplete="off"
+      onChange={e => setPlace(e.target.value)} placeholder="Wybierz lub wpisz własną" /></label>
+    <datalist id="places">{locations.map(p => <option key={p}>{p}</option>)}</datalist>
+    <button onClick={randomize} disabled={busy}>Losuj miejsce · {locations.length} lokalizacji</button>
+    {limit > 1 && <label>Liczba szpiegów<select value={spies} onChange={e => setCount(Number(e.target.value))}>
+      {[1,2,3].map(n => <option key={n}>{n}</option>)}
+    </select></label>}
+    <button className="primary" disabled={busy || !location || size < 2}
+      onClick={() => run(async () => {
+        await start(session, lobby, location, spies)
+        sessionStorage.removeItem('spy-draft-' + session.id)
+      })}>Rozpocznij rundę</button>
+    <p className="hint">{size < 2 ? 'Czekaj na co najmniej 2 graczy.' : 'Po starcie zobaczysz pytania do tego miejsca.'}</p>
+  </section>
+}
+
+function Briefing({ card, host, next, busy }) {
+  const [visible, setVisible] = useState(false)
+  useEffect(() => {
+    function hide() { if (document.hidden) setVisible(false) }
+    document.addEventListener('visibilitychange', hide)
+    return () => document.removeEventListener('visibilitychange', hide)
+  }, [])
+  const [index, setIndex] = useState(0)
+  const [reveal, setReveal] = useState(false)
+  if (!card) return <p>Odbieranie karty…</p>
+  if (!host) return <section className="panel stack">
+    <div className="badge">Prywatna karta</div>
+    {visible ? <>
+      <h2 className={card.spy ? 'spy' : 'place'}>{card.spy ? 'Jesteś szpiegiem' : card.place}</h2>
+      <p>{card.spy ? 'Blefuj i spróbuj odgadnąć miejsce.' : 'Znasz lokalizację. Odpowiadaj dyskretnie i wypatruj szpiega.'}</p>
+    </> : <p>Upewnij się, że tylko Ty widzisz ekran.</p>}
+    <button className="primary" onClick={() => setVisible(!visible)}>{visible ? 'Ukryj kartę' : 'Pokaż moją rolę'}</button>
+  </section>
+
+  const questions = [...(Object.hasOwn(places, card.place) ? places[card.place] : []), ...standard]
+  return <section className="panel stack">
+    <div className="badge">Tylko dla mistrza gry</div>
+    <h2 className="place">{card.place}</h2>
+    <div className="question">
+      <small>Pytanie {index + 1} / {questions.length}</small>
+      <p aria-live="polite">{questions[index]}</p>
+    </div>
+    <div className="row">
+      <button aria-label="Poprzednie pytanie" onClick={() => setIndex((index + questions.length - 1) % questions.length)}>←</button>
+      <button onClick={() => setIndex((index + 1) % questions.length)}>Kolejne pytanie →</button>
+    </div>
+    {reveal && <p className="spy">{card.agents.length === 1 ? 'Szpieg' : 'Szpiedzy'} · {card.agents.join(', ')}</p>}
+    <button onClick={() => setReveal(!reveal)}>{reveal ? 'Ukryj wynik' : 'Sprawdź, kto jest szpiegiem'}</button>
+    <button className="primary" disabled={busy} onClick={next}>Zakończ rundę</button>
+  </section>
+}
+
+function Room({ session, leave, run, busy }) {
+  const [lobby, setLobby] = useState(null)
+  const [card, setCard] = useState(null)
+  const [copied, setCopied] = useState(false)
+  useEffect(() => {
+    if (!copied) return
+    const timer = setTimeout(() => setCopied(false), 1800)
+    return () => clearTimeout(timer)
+  }, [copied])
+  const { id, uid } = session
+  useEffect(() => {
+    const path = 'games/' + id
+    const failed = () => leave('Nie udało się otworzyć pokoju.')
+    const off = watch(path + '/lobby', data => {
+      if (!data) return leave('Pokój został zamknięty lub wygasł.')
+      if (data.host !== uid && !data.players?.[uid]) return leave('Nie jesteś już w tym pokoju.')
+      setLobby(data)
+    }, failed)
+    const offCard = watch(path + '/cards/' + uid, setCard, failed)
+    return () => { off(); offCard() }
+  }, [id, uid, leave])
+
+  if (!lobby) return <p>Łączenie z pokojem…</p>
+  const host = lobby.host === uid
+  const waiting = lobby.status === 'waiting'
+  const players = Object.entries(lobby.players || {})
+  return <>
+    <div className="roomTitle"><img src={Logo} alt="" /><h1>Szpieg<span>.</span></h1></div>
+    <section className="panel code">
+      <div><small>{host ? 'Mistrz gry' : lobby.players[uid]} · Kod pokoju</small><strong>{id}</strong></div>
+      <button onClick={async () => {
+        try { await navigator.clipboard.writeText(id); setCopied(true) }
+        catch { window.prompt('Skopiuj kod pokoju', id) }
+      }}>{copied ? 'Skopiowano' : 'Kopiuj'}</button>
+    </section>
+    <div className="badge">{waiting ? 'Poczekalnia' : 'Runda ' + lobby.round + ' · Szpiedzy: ' + lobby.count}</div>
+    {waiting ? (host ? <Setup {...{ session, lobby, run, busy }} /> :
+      <p className="panel">Jesteś w grze. Poczekaj na start rundy.</p>) :
+      <Briefing key={lobby.round} host={host} busy={busy} card={card?.round === lobby.round ? card : null}
+        next={() => run(() => finish(session, lobby.round))} />}
+    <section className="panel roster">
+      <h2>Gracze <span>· {players.length}</span></h2>
+      {!players.length && <p>Podaj graczom kod pokoju.</p>}
+      <ul>{players.map(([key, name]) => <li key={key}>
+        <span>{name}{key === uid && ' (Ty)'}</span>
+        {host && waiting && <button className="link" disabled={busy} onClick={() => run(() => removePlayer(session, key))}>Usuń</button>}
+      </li>)}</ul>
+    </section>
+    {(waiting || host) && <button className="link" disabled={busy} onClick={() => {
+      if (host && !window.confirm('Zamknąć pokój dla wszystkich graczy?')) return
+      run(() => host ? finish(session, lobby.round, true) : removePlayer(session, uid))
+    }}>{host ? 'Zamknij pokój' : 'Opuść pokój'}</button>}
+  </>
+}
+
+function Rules() {
+  return <details className="panel">
+    <summary>Jak grać?</summary>
+    <p>Każdy korzysta ze swojego urządzenia. Mistrz gry tworzy pokój i podaje kod pozostałym. Nie bierze udziału w losowaniu ról. Od 6 graczy może wybrać do 3 szpiegów.</p>
+    <p>Mistrz wybiera miejsce i kolejno zadaje pytania. Gracze odpowiadają krótko, bez nazywania miejsca. Szpieg nie zna lokalizacji i próbuje ją odgadnąć.</p>
+    <p>Powiedz „Wiem, kto jest szpiegiem” i wskaż gracza. Szpieg może wcześniej odgadnąć miejsce. Mistrz sprawdza role i kończy rundę.</p>
+    <h3>Punkty zapiszcie samodzielnie</h3>
+    <p>Trafne wskazanie · zgadujący +3, szpieg −2.<br/>Pomyłka · zgadujący −2, szpieg +3.<br/>Odgadnięcie miejsca · szpieg +4, pozostali −2.</p>
+  </details>
+}
 
 export default function App() {
-  const [gameId, setGameId] = useState("");
-  const [playerId] = useState(() => nanoid(8));
-  const [name, setName] = useState("");
-  const [game, setGame] = useState(null);
-  const [role, setRole] = useState(null);
-  const [showInstructions, setShowInstructions] = useState(false);
-
-  // 🔹 Tworzenie gry
-  const createGame = async (playerName) => {
-    const id = nanoid(6);
-    await set(ref(db, "games/" + id), {
-      createdAt: Date.now(),
-      location: "",
-      status: "waiting",
-      hostId: playerId,
-      players: {},
-      spyCount: 1
-    });
-    setGameId(id);
-    setName(playerName);
-  };
-
-  // 🔹 Dołączanie gracza (z walidacją ID)
-  const joinGame = async (id, playerName) => {
-    const gameRef = ref(db, `games/${id}`);
-    const snapshot = await get(gameRef);
-    if (!snapshot.exists()) {
-      alert("Gra o podanym ID nie istnieje!");
-      return;
-    }
-
-    setGameId(id);
-    setName(playerName);
-    await update(ref(db, `games/${id}/players/${playerId}`), {
-      name: playerName,
-      role: null
-    });
-  };
-
-  // 🔹 Rozpoczęcie gry
-  const startGame = async () => {
-    if (!game || game.hostId !== playerId) return;
-    if (!game.location) {
-      alert("Podaj lokalizację przed startem gry!");
-      return;
-    }
-
-    const ids = Object.keys(game.players || {});
-    const spyCount = game.spyCount || 1;
-    const shuffled = ids.sort(() => 0.5 - Math.random());
-    const spies = shuffled.slice(0, Math.min(spyCount, ids.length));
-
-    ids.forEach((id) => {
-      update(ref(db, `games/${gameId}/players/${id}`), {
-        role: spies.includes(id) ? "spy" : "player"
-      });
-    });
-
-    await update(ref(db, "games/" + gameId), { status: "in-progress" });
-  };
-
-  // 🔹 Nowa runda
-  const newRound = async () => {
-    if (!game || game.hostId !== playerId) return;
-    await update(ref(db, "games/" + gameId), {
-      status: "waiting",
-      location: ""
-    });
-    Object.keys(game.players || {}).forEach((id) => {
-      update(ref(db, `games/${gameId}/players/${id}`), { role: null });
-    });
-  };
-
-  // 🔹 Wyrzucenie gracza
-  const kickPlayer = async (id) => {
-    if (!game || game.hostId !== playerId) return;
-    await remove(ref(db, `games/${gameId}/players/${id}`));
-  };
-
-  // 🔹 Nasłuchiwanie zmian
-  useEffect(() => {
-    if (!gameId) return;
-    const unsubscribe = onValue(ref(db, "games/" + gameId), (snapshot) => {
-      const data = snapshot.val();
-      setGame(data);
-      if (data?.players?.[playerId]?.role) {
-        setRole(data.players[playerId].role);
-      }
-    });
-    return () => unsubscribe();
-  }, [gameId, playerId]);
-
-  return (
-    <div className="p-6 max-w-md mx-auto text-center bg-black text-white">
-      <img src={Logo} alt="Szpieg Logo" className="mx-auto mb-4 w-32 h-32" />
-      <h1 className="text-2xl font-bold mb-4">🎭 Szpieg</h1>
-
-      {!gameId && (
-        <div className="space-y-2">
-          <input
-            className="border p-2 w-full"
-            placeholder="Twoje imię"
-            value={name}
-            onChange={(e) => setName(e.target.value)}
-          />
-          <button
-            className="bg-green-500 text-white p-2 rounded w-full"
-            onClick={() => createGame(name || "Mistrz gry")}
-          >
-            ➕ Stwórz nową grę
-          </button>
-          <button
-            className="bg-blue-500 text-white p-2 rounded w-full"
-            onClick={() => {
-              const id = prompt("Podaj ID gry:");
-              if (id && name) joinGame(id, name);
-            }}
-          >
-            🔗 Dołącz do gry
-          </button>
-        </div>
-      )}
-
-      {game && (
-        <div className="mt-4 space-y-2">
-          <p><b>ID gry:</b> {gameId}</p>
-
-          <h2 className="text-xl">👥 Gracze:</h2>
-          <ul className="list-disc list-inside">
-            {Object.entries(game.players || {}).map(([id, p]) => (
-              <li key={id} className="flex justify-between items-center">
-                {p.name}
-                {game.hostId === playerId && id !== playerId && (
-                  <button
-                    className="text-red-500 ml-2 text-sm"
-                    onClick={() => kickPlayer(id)}
-                  >
-                    ❌ Wyrzuć
-                  </button>
-                )}
-              </li>
-            ))}
-          </ul>
-
-          {role && game.status === "in-progress" && (
-            <div className="mt-4 p-4 border rounded">
-              {role === "spy" ? (
-                <p className="text-red-600 font-bold text-xl">🕵️ Jesteś SZPIEGIEM!</p>
-              ) : (
-                <p>📍 Lokalizacja: <span className="font-bold">{game.location}</span></p>
-              )}
-            </div>
-          )}
-        </div>
-      )}
-
-      {/* Panel hosta – zawsze widoczny dla mistrza gry */}
-{game && game.hostId === playerId && (
-  <div className="mt-4 space-y-2">
-    <input
-      className="border p-2 w-full"
-      placeholder="Podaj lokalizację"
-      value={game.location || ""}
-      onChange={(e) =>
-        update(ref(db, "games/" + gameId), { location: e.target.value })
-      }
-    />
-
-    {game.players && Object.keys(game.players).length > 5 && (
-      <select
-        className="border p-2 w-full"
-        value={game.spyCount || 1}
-        onChange={(e) =>
-          update(ref(db, "games/" + gameId), { spyCount: Number(e.target.value) })
-        }
-      >
-        {[1, 2, 3].map((count) => (
-          <option key={count} value={count}>
-            {count} {count === 1 ? "szpieg" : "szpiegów"}
-          </option>
-        ))}
-      </select>
-    )}
-
-    {game.location && (
-      <p>
-        📍 Aktualna lokalizacja: <span className="font-bold">{game.location}</span>
-      </p>
-    )}
-
-    {game.status === "waiting" && (
-      <button
-        className="bg-purple-500 text-white p-2 rounded w-full"
-        onClick={startGame}
-      >
-        🚀 Rozpocznij grę
-      </button>
-    )}
-
-    <button
-      className="bg-orange-500 text-white p-2 rounded w-full mt-2"
-      onClick={newRound}
-    >
-      🔄 Nowa runda
-    </button>
-  </div>
-)}
-
-{/* Panel gracza – komunikaty dla nie-hostów */}
-{game && game.hostId !== playerId && (
-  <div className="mt-4 space-y-2">
-    {game.status === "waiting" && (
-      <p className="italic text-gray-600">⏳ Czekaj na mistrza gry...</p>
-    )}
-
-    {game.status === "in-progress" && !role && (
-      <p className="italic text-gray-600">⏳ Przydzielanie ról...</p>
-    )}
-  </div>
-)}
-
-  <div className="mt-8">
-    <button
-      className="underline text-blue-400"
-      onClick={() => setShowInstructions(!showInstructions)}
-    >
-      Jak grać?
-    </button>
-    {showInstructions && (
-      <div className="mt-2 text-left bg-gray-800 p-4 rounded">
-        <p className="mb-2">
-          🎭 <b>Szpieg</b> to gra towarzyska, w której jeden lub kilku graczy wciela się w rolę szpiega, a reszta graczy zna wspólną lokalizację.
-        </p>
-        <p className="mb-2">
-          ✅ <b>Przebieg gry:</b><br/>
-          - Mistrz gry wybiera lokalizację i rozpoczyna rundę.<br/>
-          - Każdy gracz (oprócz szpiega) widzi nazwę lokalizacji.<br/>
-          - Szpieg nie zna lokalizacji, widzi tylko informację, że jest szpiegiem.<br/>
-          - Mistrz kolejno zadaje pytania związane z lokalizacją, np. „Czy często tu bywasz?”.<br/>
-          - Odpowiedzi muszą być krótkie i nie zdradzać zbyt łatwo miejsca.<br/>
-          - Szpieg stara się nie dać poznać, że nie zna lokalizacji, i próbuje ją odgadnąć.
-        </p>
-        <p>
-          🏆 <b>Koniec gry:</b><br/>
-          - Gra kończy się, gdy ktoś wskaże osobę, którą uważa za szpiega - używając zwrotu: "Wiem kto jest szpiegiem...".<br/>
-          - Jeśli szpieg zostanie poprawnie zdemaskowany.<br/>
-          - Jeśli szpieg odgadnie lokalizację.
-        </p>
-        <p>
-          🥇 <b>Punktacja:</b><br/>
-          - Szpieg poprawnie zdemaskowany: <br/> zgadujący +3pkt / szpieg -2pkt / reszta 0pkt.<br/>
-          - Szpieg błędnie wskazany: <br/>szpieg +3pkt / zgadujący -2pkt / reszta 0pkt.<br/>
-          - Szpieg odgadnie lokalizację: <br/> +4pkt / reszta -2pkt
-        </p>
-      </div>
-    )}
-  </div>
-    </div>
-  );
+  const [session, setSession] = useState(read)
+  const [error, setError] = useState('')
+  const [busy, setBusy] = useState(false)
+  const [online, setOnline] = useState(null)
+  const lock = useRef(false)
+  const leave = useCallback(message => {
+    sessionStorage.removeItem('spy-draft-' + session.id)
+    sessionStorage.removeItem(storage)
+    setSession(null)
+    setError(message)
+  }, [session])
+  useEffect(() => watch('.info/connected', setOnline, () => setOnline(false)), [])
+  async function run(action) {
+    if (lock.current) return
+    lock.current = true
+    setBusy(true)
+    setError('')
+    try { await action() }
+    catch (e) { setError(errorText(e)) }
+    finally { lock.current = false; setBusy(false) }
+  }
+  function enter(next) {
+    sessionStorage.setItem(storage, JSON.stringify(next))
+    setSession(next)
+  }
+  const controls = { run, busy: busy || !online }
+  return <main className={session ? 'room' : 'home'}>
+    {online !== true && <p role="status">{online === null ? 'Łączenie…' : 'Brak połączenia. Trwa ponawianie…'}</p>}
+    {error && <p role="alert">{error}</p>}
+    {session ? <Room {...controls} session={session} leave={leave} /> : <Entry {...controls} enter={enter} />}
+    <Rules />
+  </main>
 }
