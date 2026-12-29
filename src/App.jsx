@@ -24,7 +24,7 @@ function Entry({ enter, run, busy }) {
         e.preventDefault()
         run(async () => enter(await joinRoom(code, name)))
       }}>
-        <label>Twoje imię<input required maxLength={24} value={name} placeholder="np. Ola"
+        <label>Twoje imię<input required maxLength={24} value={name} placeholder="np. Maja"
           autoComplete="off" onChange={e => setName(e.target.value)} /></label>
         <label>Kod pokoju<input required maxLength={6} value={code} placeholder="6 znaków"
           autoComplete="off" autoCapitalize="characters" onChange={e => setCode(e.target.value.trim().toUpperCase())} /></label>
