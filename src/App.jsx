@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { QRCodeSVG } from 'qrcode.react'
 import Logo from '/image/SPYGAMELOGO.png'
 import places from './places.json'
 import { draw, keyFor, maxSpies, standard } from './game'
@@ -6,14 +7,27 @@ import { createRoom, finish, joinRoom, removePlayer, start, watch } from './room
 
 const locations = Object.keys(places).sort((a, b) => a.localeCompare(b, 'pl'))
 const storage = 'spy-room-v2'
-const read = () => JSON.parse(sessionStorage.getItem(storage) || 'null')
+function invitation() {
+  const code = new URLSearchParams(window.location.search).get('pokoj')?.trim().toUpperCase()
+  return /^[A-Z2-9]{6}$/.test(code) ? code : ''
+}
+
+function read() {
+  const saved = JSON.parse(sessionStorage.getItem(storage) || 'null')
+  const code = invitation()
+  return code && code !== saved?.id ? null : saved
+}
+
+function clearInvite() {
+  if (invitation()) window.history.replaceState(null, '', window.location.pathname)
+}
 const errorText = error => error.code || error instanceof TypeError
   ? 'Nie udało się połączyć z pokojem. Sprawdź połączenie i spróbuj ponownie.'
   : error.message
 
 function Entry({ enter, run, busy }) {
   const [name, setName] = useState('')
-  const [code, setCode] = useState('')
+  const [code, setCode] = useState(invitation)
   return <>
     <div className="badge">Gra dedukcyjna · online</div>
     <div className="radar"><img src={Logo} alt="" /></div>
@@ -112,10 +126,10 @@ function Briefing({ card, host, next, busy }) {
 function Room({ session, leave, run, busy }) {
   const [lobby, setLobby] = useState(null)
   const [card, setCard] = useState(null)
-  const [copied, setCopied] = useState(false)
+  const [copied, setCopied] = useState('')
   useEffect(() => {
     if (!copied) return
-    const timer = setTimeout(() => setCopied(false), 1800)
+    const timer = setTimeout(() => setCopied(''), 1800)
     return () => clearTimeout(timer)
   }, [copied])
   const { id, uid } = session
@@ -135,14 +149,31 @@ function Room({ session, leave, run, busy }) {
   const host = lobby.host === uid
   const waiting = lobby.status === 'waiting'
   const players = Object.entries(lobby.players || {})
+  const link = window.location.origin + window.location.pathname + '?pokoj=' + id
+  async function copy(value) {
+    try {
+      await navigator.clipboard.writeText(value)
+      setCopied(value)
+    } catch {
+      window.prompt(value === id ? 'Skopiuj kod pokoju' : 'Skopiuj link do pokoju', value)
+    }
+  }
   return <>
     <div className="roomTitle"><img src={Logo} alt="" /><h1>Szpieg<span>.</span></h1></div>
-    <section className="panel code">
-      <div><small>{host ? 'Mistrz gry' : lobby.players[uid]} · Kod pokoju</small><strong>{id}</strong></div>
-      <button onClick={async () => {
-        try { await navigator.clipboard.writeText(id); setCopied(true) }
-        catch { window.prompt('Skopiuj kod pokoju', id) }
-      }}>{copied ? 'Skopiowano' : 'Kopiuj'}</button>
+    <section className="panel invitation">
+      <div className="code">
+        <div>
+          <small>{host ? 'Mistrz gry' : lobby.players[uid]} · Kod pokoju</small>
+          <strong>{id}</strong>
+          <button onClick={() => copy(id)}>{copied === id ? 'Skopiowano' : 'Kopiuj kod'}</button>
+        </div>
+        {waiting && <QRCodeSVG value={link} level="M" marginSize={4} size={164}
+          title="Zeskanuj, aby dołączyć do pokoju" />}
+      </div>
+      {waiting && <>
+        <p className="hint">Zeskanuj kod QR i wpisz swoje imię.</p>
+        <button onClick={() => copy(link)}>{copied === link ? 'Skopiowano!' : 'Kopiuj link do pokoju'}</button>
+      </>}
     </section>
     <div className="badge">{waiting ? 'Poczekalnia' : 'Runda ' + lobby.round + ' · Szpiedzy: ' + lobby.count}</div>
     {waiting ? (host ? <Setup {...{ session, lobby, run, busy }} /> :
@@ -167,7 +198,7 @@ function Room({ session, leave, run, busy }) {
 function Rules() {
   return <details className="panel">
     <summary>Jak grać?</summary>
-    <p>Każdy korzysta ze swojego urządzenia. Mistrz gry tworzy pokój i podaje kod pozostałym. Nie bierze udziału w losowaniu ról. Od 6 graczy może wybrać do 3 szpiegów.</p>
+    <p>Każdy korzysta ze swojego urządzenia. Mistrz gry tworzy pokój. Pozostali skanują kod QR, otwierają link lub wpisują kod pokoju. Mistrz nie bierze udziału w losowaniu ról. Od 6 graczy może wybrać do 3 szpiegów.</p>
     <p>Mistrz wybiera miejsce i kolejno zadaje pytania. Gracze odpowiadają krótko, bez nazywania miejsca. Szpieg nie zna lokalizacji i próbuje ją odgadnąć.</p>
     <p>Powiedz „Wiem, kto jest szpiegiem” i wskaż gracza. Szpieg może wcześniej odgadnąć miejsce. Mistrz sprawdza role i kończy rundę.</p>
     <h3>Punkty zapiszcie samodzielnie</h3>
@@ -184,6 +215,7 @@ export default function App() {
   const leave = useCallback(message => {
     sessionStorage.removeItem('spy-draft-' + session.id)
     sessionStorage.removeItem(storage)
+    clearInvite()
     setSession(null)
     setError(message)
   }, [session])
@@ -198,6 +230,7 @@ export default function App() {
     finally { lock.current = false; setBusy(false) }
   }
   function enter(next) {
+    clearInvite()
     sessionStorage.setItem(storage, JSON.stringify(next))
     setSession(next)
   }
